@@ -438,13 +438,13 @@ function desenharBalao() {
   balao.style.transform = `translate(${bx}px,${by}px)`;
 }
 
-// peças da abertura: parallax com cursor e scroll
+// peças da abertura: só acompanham o scroll (não seguem o mouse)
 const soltas = [...document.querySelectorAll('.solta')];
 (function quadro(t) {
   const dt = Math.min(t - t0, 60) || 16; t0 = t;
   if (!reduz && scrollY < innerHeight) {
-    const cx = (mx / innerWidth - .5) * 30, cy = (my / innerHeight - .5) * 30, s = scrollY;
-    for (const el of soltas) { const k = +el.dataset.p; el.style.transform = `translate(${cx * k}px,${cy * k - s * k * .35}px)`; }
+    const s = scrollY;
+    for (const el of soltas) { const k = +el.dataset.p; el.style.transform = `translateY(${-s * k * .35}px)`; }
   }
   desenharAnel(dt); desenharBalao();
   requestAnimationFrame(quadro);
