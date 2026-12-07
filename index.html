@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gleici Buzini · Branding, Direção de Arte e Comunicação Visual</title>
+<meta name="description" content="Designer gráfica com mais de 10 anos de experiência em branding, direção de arte e comunicação visual para marcas que querem ser percebidas.">
+<meta property="og:title" content="Gleici Buzini · Graphic Designer">
+<meta property="og:description" content="Ideias com propósito. Marcas com presença.">
+<meta property="og:image" content="img/next-9.webp">
+<meta name="theme-color" content="#26383D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{--tinta:#26383D;--tinta2:#1D2C30;--creme:#F3EAD9;--papel:#E7E6E1;--texto:#56646A;--linha:rgba(38,56,61,.18);
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--r:22px;--m:clamp(20px,6vw,108px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.6em;border-radius:99px;background:var(--tinta);color:var(--creme);text-decoration:none;font-weight:500;font-size:15px;letter-spacing:.01em;transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px);background:var(--tinta2)}
+.btn.claro{background:var(--creme);color:var(--tinta)}
+.btn.claro:hover{background:#fff}
+.seta{transition:transform .3s}.btn:hover .seta{transform:translate(3px,-3px)}
+:focus-visible{outline:2px solid #C9A86A;outline-offset:3px}
+
+/* topo */
+.topo{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px var(--m);transition:background .4s,padding .4s}
+.topo.solido{background:rgba(231,230,225,.86);backdrop-filter:blur(12px);padding-block:14px}
+.marca{font:28px/1 var(--serif);text-decoration:none;letter-spacing:-.01em}
+.topo nav{display:flex;gap:28px;align-items:center;font-size:14px}
+.topo nav a:not(.btn){text-decoration:none;opacity:.75}.topo nav a:not(.btn):hover{opacity:1}
+.topo .btn{padding:.7em 1.2em;font-size:14px}
+@media(max-width:760px){.topo nav a:not(.btn){display:none}}
+
+/* abertura: o nome em retícula, como a capa, sob sombra de folhas */
+.abertura{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:var(--papel) url(img/fundo-claro.webp) center/cover;isolation:isolate}
+.abertura::before{content:"";position:absolute;inset:-8%;background:url(img/fundo-claro.webp) center/cover;mix-blend-mode:multiply;opacity:.55;animation:folhas 9s ease-in-out infinite alternate;z-index:-1}
+@keyframes folhas{to{transform:translate(2.5%,1.5%) rotate(1.2deg) scale(1.04)}}
+.nome{position:relative;z-index:3;text-align:center;pointer-events:none;padding:0 var(--m)}
+.nome .quem{display:inline-block;font-size:14px;letter-spacing:.02em;padding:.55em 1.3em;border-radius:99px;background:rgba(38,56,61,.08);margin-bottom:clamp(18px,3vh,34px);opacity:0;animation:sobe 1s .2s forwards}
+.nome h1{font-weight:400}
+.nome .l1{display:block;max-width:13em;margin:0 auto;text-wrap:balance;font:400 clamp(30px,4.2vw,70px)/1.02 var(--sans);letter-spacing:-.04em;opacity:0;animation:sobe 1s .35s forwards}
+.nome .l2{display:block;font:400 clamp(86px,16.5vw,290px)/.86 var(--serif);font-style:italic;letter-spacing:-.035em;padding:0 .08em .06em;
+  background:radial-gradient(circle,rgba(29,44,48,1) .9px,transparent 1.35px) 0 0/3.2px 3.2px,linear-gradient(rgba(38,56,61,.62),rgba(38,56,61,.62));
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:blur(14px);opacity:0;animation:foco 1.8s .55s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes foco{to{filter:blur(.35px);opacity:1}}
+.nome .ass{margin-top:.5em;font:clamp(20px,2.3vw,34px)/1.1 var(--serif);opacity:0;animation:sobe 1s 1.4s forwards}
+.sub{position:absolute;left:var(--m);right:var(--m);bottom:34px;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:20px;font-size:14px;opacity:0;animation:sobe 1s 1.4s forwards}
+.sub b{font-weight:600;letter-spacing:.02em}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.solta{position:absolute;z-index:2;width:var(--w);border-radius:14px;box-shadow:0 30px 60px -20px rgba(29,44,48,.45);opacity:0;animation:pousa 1.2s var(--d) cubic-bezier(.2,.8,.2,1) forwards;will-change:transform}
+.solta img{border-radius:inherit}
+@keyframes pousa{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+@media(max-width:760px){.solta.so-pc{display:none}.sub{flex-direction:column;align-items:flex-start}}
+
+/* faixa corrida */
+.faixa{background:var(--tinta);color:var(--creme);overflow:hidden;white-space:nowrap;padding:18px 0;font:clamp(24px,3vw,40px)/1 var(--serif)}
+.faixa div{display:inline-block;animation:corre 38s linear infinite}
+.faixa span{margin:0 .55em}.faixa i{font-size:.5em;vertical-align:middle;opacity:.5}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* projetos: índice editorial, a imagem segue o cursor */
+.secao{padding:clamp(64px,8vw,120px) var(--m)}
+.rotulo{display:inline-block;padding:.55em 1.3em;border-radius:99px;background:rgba(38,56,61,.1);font-size:15px;margin-bottom:28px}
+.titulo{font:400 clamp(44px,6.4vw,96px)/.95 var(--sans);letter-spacing:-.035em}
+.titulo em{display:block;letter-spacing:-.01em}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.cab p{max-width:380px;color:var(--texto)}
+/* carrossel 3D: os cartões giram da direita para a esquerda */
+#projetos{overflow:hidden}
+.palco{--cw:clamp(180px,17vw,330px);height:calc(var(--cw)*1.25 + 250px);perspective:1300px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}
+.palco:active{cursor:grabbing}
+.palco{padding:170px 0 30px;margin:-110px 0 -40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.anel{position:relative;width:var(--cw);aspect-ratio:4/5;transform-style:preserve-3d;transform:rotateX(-4deg);pointer-events:none}
+.card3d{all:unset;box-sizing:border-box;position:absolute;inset:0;transform-style:preserve-3d;cursor:pointer;pointer-events:auto}
+/* duas faces: a cara do projeto e o verso cinza; qual aparece depende só do giro do cartão no espaço */
+.cara,.verso{position:absolute;inset:0;border-radius:22px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cara{background:var(--tinta);box-shadow:0 30px 60px -25px rgba(29,44,48,.55)}
+.verso{transform:rotateY(180deg);background:linear-gradient(160deg,#B9BDB8,#8F9691);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 24px 50px -28px rgba(29,44,48,.4)}
+.card3d img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.cara::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 45%,rgba(29,44,48,.88))}
+.cara::after,.verso::after{content:"";position:absolute;inset:0;z-index:2;background:var(--papel);opacity:var(--longe,0);pointer-events:none}
+.cara>span{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;color:var(--creme)}
+.card3d b{display:block;font:400 clamp(24px,2.2vw,32px)/1 var(--serif);font-style:italic}
+.card3d small{font-size:12px;opacity:.75}
+.card3d:hover img{transform:scale(1.06)}
+.legenda{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:22px;margin-top:6px}
+.legenda div{text-align:center;min-width:min(340px,60vw)}
+.legenda .num{font-size:13px;color:var(--texto);font-variant-numeric:tabular-nums}
+.legenda .tt{display:block;font:400 clamp(30px,3.4vw,46px)/1.1 var(--serif)}
+.legenda .cc{font-size:14px;color:var(--texto)}
+.pausa{all:unset;cursor:pointer;display:block;width:max-content;margin:12px auto 0;padding:6px 14px;border:1px solid var(--linha);border-radius:99px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--texto);transition:background .3s,color .3s}
+.pausa:hover{background:var(--tinta);color:var(--creme)}
+.gira{all:unset;cursor:pointer;width:52px;height:52px;border-radius:50%;border:1px solid var(--linha);display:grid;place-items:center;font-size:20px;transition:background .3s,color .3s}
+.gira:hover{background:var(--tinta);color:var(--creme)}
+
+/* folha do projeto (dialog nativo) */
+dialog.folha{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--papel);color:var(--tinta)}
+dialog.folha::backdrop{background:rgba(29,44,48,.6)}
+dialog.folha[open]{display:grid;grid-template-columns:minmax(320px,35%) 1fr;animation:abre .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes abre{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.lado{background:var(--tinta) url(img/fundo-escuro.webp) center/cover;color:var(--creme);padding:clamp(28px,5vw,90px) clamp(24px,4vw,70px);display:flex;flex-direction:column;overflow:auto}
+.lado .rotulo{background:rgba(243,234,217,.12);color:var(--creme);align-self:flex-start}
+.lado h3{font:400 clamp(38px,3.6vw,56px)/1 var(--serif);font-style:italic;margin:24px 0 20px;padding-bottom:22px;border-bottom:1px solid rgba(243,234,217,.25)}
+.lado p{opacity:.88;margin-bottom:1em;max-width:440px}
+.lado .meta{margin-top:auto;padding-top:28px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chip{font:600 13px/1 var(--sans);padding:.55em .6em;border-radius:7px;background:rgba(243,234,217,.14)}
+.lado .nav{display:flex;gap:10px;margin-top:22px}
+.lado .nav button,.fechar{all:unset;cursor:pointer;border:1px solid rgba(243,234,217,.35);border-radius:99px;padding:.6em 1.1em;font-size:14px}
+.lado .nav button:hover,.fechar:hover{background:var(--creme);color:var(--tinta)}
+.fechar{position:fixed;top:18px;right:18px;z-index:2;background:var(--tinta);color:var(--creme);border-color:transparent}
+.mural{overflow:auto;padding:clamp(16px,2.4vw,36px)}
+.mural>div{columns:3 240px;column-gap:clamp(12px,1.6vw,22px)}
+.mural img{width:100%;border-radius:var(--r);margin-bottom:clamp(12px,1.6vw,22px);break-inside:avoid;opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.mural img.vis{opacity:1;transform:none}
+@media(max-width:860px){dialog.folha[open]{display:block;overflow:auto}.lado{min-height:auto}.mural{overflow:visible}.mural>div{columns:2 140px}}
+
+/* sobre */
+.sobre{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,5vw,90px);align-items:center}
+.retrato{height:min(74svh,680px);aspect-ratio:645/968;width:auto;object-fit:cover;border-radius:34px;filter:grayscale(1) contrast(1.05)}
+.sobre h2{font:400 clamp(52px,6vw,96px)/.95 var(--serif);letter-spacing:-.02em;margin-bottom:18px}
+.sobre .cargo{font-weight:600;margin-bottom:26px}
+.sobre .cita{font:clamp(26px,2.5vw,40px)/1.08 var(--serif);font-style:italic;max-width:24em;margin-bottom:30px;padding-left:24px;border-left:2px solid var(--tinta)}
+.sobre .cita b{display:block;font:600 clamp(15px,1.1vw,18px)/1.4 var(--sans);font-style:normal;margin-top:10px}
+.sobre .txt{columns:2 280px;column-gap:clamp(28px,3vw,56px)}
+.sobre .txt p{color:var(--texto);margin-bottom:1em;break-inside:avoid}
+.numeros{display:flex;gap:clamp(30px,5vw,80px);margin-top:24px;padding-top:24px;border-top:1px solid var(--linha)}
+.numeros strong{display:block;font:400 clamp(44px,4vw,62px)/1 var(--serif)}
+.numeros span{font-size:13px;color:var(--texto)}
+@media(max-width:760px){.sobre{grid-template-columns:1fr}.retrato{height:auto;width:100%;max-height:520px}}
+[data-rev]{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+[data-rev].vis{opacity:1;transform:none}
+
+/* templo: os quatro pilares sobem e a marca pousa sobre eles */
+.pilares{position:relative;min-height:max(100svh,640px);display:grid;place-items:center;padding:90px var(--m) 70px;background:var(--tinta) url(img/fundo-escuro.webp) center/cover;color:var(--creme);overflow:hidden}
+.pilares .rotulo{background:rgba(243,234,217,.12)}
+.frente{position:relative;z-index:2;text-align:center;pointer-events:none;translate:0 4svh;text-shadow:0 2px 30px rgba(29,44,48,.9)}
+.frente .titulo em{display:block}
+.frente p{max-width:500px;margin:22px auto 0;color:rgba(243,234,217,.78)}
+.templo{--c:rgba(243,234,217,.09);--l:rgba(243,234,217,.17);--ph:clamp(240px,calc(100svh - 400px),600px);--pw:clamp(52px,8vw,124px);position:absolute;left:50%;bottom:clamp(40px,7svh,80px);translate:-50% 0;width:min(1120px,calc(100% - 2 * var(--m)))}
+.topo-t{position:relative;opacity:0;transform:translateY(-140px)}
+.frontao{height:clamp(50px,9svh,110px);margin:0 2%;background:var(--c);clip-path:polygon(50% 0,100% 100%,0 100%);display:grid;place-items:end center;color:rgba(243,234,217,.5);font-size:clamp(12px,1.4vw,18px);padding-bottom:.6em}
+.viga{background:var(--c);color:rgba(243,234,217,.42);text-align:center;padding:clamp(8px,1.3vw,16px) 10px;border-bottom:clamp(5px,.8vw,9px) solid var(--l)}
+.viga span{display:block;font:400 clamp(30px,4.6vw,68px)/1 var(--serif);letter-spacing:-.015em;opacity:0;transition:opacity .8s 2.1s}
+.viga small{display:block;font-size:clamp(10px,1vw,12px);letter-spacing:.3em;text-transform:uppercase;opacity:.7;margin-top:6px}
+.colunas{display:flex;justify-content:space-around;padding:0 4%}
+.pilar{all:unset;cursor:pointer;position:relative;width:var(--pw);height:var(--ph);display:flex;flex-direction:column;align-items:center;transform:scaleY(0);transform-origin:bottom}
+.pilar i{display:block;background:var(--c);transition:background .35s}
+.pilar .cap{width:118%;height:clamp(10px,1.5vw,18px);border-radius:3px 3px 0 0}
+.pilar .fuste{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:clamp(14px,2.5svh,30px);background:repeating-linear-gradient(90deg,var(--c) 0 calc(var(--pw)/6 - 2px),var(--l) 0 calc(var(--pw)/6))}
+.pilar .bas{width:124%;height:clamp(12px,1.8vw,22px)}
+.pilar em{writing-mode:vertical-rl;rotate:180deg;font-size:clamp(20px,2.1vw,30px);color:rgba(243,234,217,.6);transition:color .35s}
+.pilar:hover,.pilar:focus-visible,.pilar.on{--c:rgba(243,234,217,.3);--l:rgba(243,234,217,.45)}
+.pilar:hover em,.pilar.on em,.pilar:focus-visible em{color:var(--creme)}
+.chao{height:clamp(14px,2vw,24px);background:var(--c);transform:scaleX(0);box-shadow:0 clamp(10px,1.4vw,16px) 0 -4px rgba(243,234,217,.06),0 clamp(20px,2.8vw,32px) 0 -8px rgba(243,234,217,.03)}
+.templo.vis .chao{transform:none;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.templo.vis .pilar{transform:none;transition:transform 1s calc(.5s + var(--i) * .16s) cubic-bezier(.2,.8,.2,1)}
+.templo.vis .topo-t{opacity:1;transform:none;transition:opacity .4s 1.55s,transform .75s 1.55s cubic-bezier(.5,0,.3,1.35)}
+.templo.vis .viga span{opacity:1}
+.dica{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:13px;opacity:.55}
+.balao{position:fixed;left:0;top:0;z-index:30;width:min(330px,calc(100vw - 32px));background:var(--creme);color:var(--tinta);border-radius:20px;padding:22px 22px 18px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);pointer-events:none;opacity:0;scale:.85;transition:opacity .25s,scale .35s cubic-bezier(.2,.8,.2,1)}
+.balao.on{opacity:1;scale:1}
+.balao h4{font:400 28px/1.02 var(--serif);margin-bottom:10px}
+.balao h4 em{display:block}
+.balao p{font-size:14px;line-height:1.5;color:var(--texto);margin-bottom:14px}
+.balao div{display:flex;flex-wrap:wrap;gap:6px}
+.balao div span{border:1px solid var(--linha);border-radius:99px;padding:.4em .85em;font-size:12.5px}
+
+/* conversa */
+.conversa{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-bottom:28px;background:var(--tinta2) url(img/fundo-escuro.webp) center/cover;color:var(--creme);overflow:hidden}
+.conversa .frase{font:600 clamp(40px,6.2vw,100px)/1.02 var(--sans);letter-spacing:-.035em}
+.conversa .frase em{font-weight:400;letter-spacing:-.01em}
+.conversa .grade{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:end;margin-top:clamp(40px,7svh,80px)}
+.conversa h3{font:400 clamp(40px,4.4vw,64px)/1 var(--serif)}
+.conversa .contatos{list-style:none;padding:0;margin-top:24px;display:grid;gap:12px}
+.conversa .contatos a{display:inline-flex;gap:12px;align-items:center;text-decoration:none;opacity:.88}
+.conversa .contatos a:hover{opacity:1;text-decoration:underline}
+.agenda-cta{background:rgba(243,234,217,.07);border:1px solid rgba(243,234,217,.16);border-radius:28px;padding:34px}
+.agenda-cta p{opacity:.8;margin:10px 0 24px}
+.agenda-cta strong{font:400 32px/1.1 var(--serif);font-style:italic}
+@media(max-width:860px){.conversa .grade{grid-template-columns:1fr}}
+.rodape{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid rgba(243,234,217,.25);margin-top:clamp(40px,8svh,90px);padding-top:24px}
+.rodape .marca{opacity:.55}
+.pill{border:1px solid rgba(243,234,217,.3);border-radius:99px;padding:.6em 1.2em;font-size:13px;opacity:.6}
+
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#">Gleici <em>Buzini</em></a>
+  <nav><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#areas">Áreas</a>
+    <a class="btn" href="agendar.html">Marcar conversa <span class="seta">↗</span></a></nav>
+</header>
+
+<main>
+<section class="abertura" id="abertura">
+  <div class="nome">
+    <span class="quem">Gleici Buzini · Graphic Designer</span>
+    <h1><span class="l1">Branding e direção de arte para marcas que querem ser</span><span class="l2">percebidas.</span></h1>
+    <p class="ass">Identidades, campanhas e publicações <em>com presença.</em></p>
+  </div>
+  <!-- peças soltas sobre a mesa; mexem com o cursor e o scroll -->
+  <figure class="solta" style="--w:clamp(120px,14vw,230px);left:3%;top:15%;--d:.5s;rotate:-7deg" data-p="1.4"><img src="img/summer-2.webp" alt="" width="534" height="272"></figure>
+  <figure class="solta so-pc" style="--w:clamp(110px,10.5vw,175px);left:4%;bottom:9%;--d:.7s;rotate:5deg" data-p="2.2"><img src="img/icons-1.webp" alt="" width="233" height="413"></figure>
+  <figure class="solta" style="--w:clamp(110px,12.5vw,210px);right:3%;top:13%;--d:.6s;rotate:6deg" data-p="1.8"><img src="img/next-5.webp" alt="" width="262" height="323"></figure>
+  <figure class="solta" style="--w:clamp(140px,15vw,250px);right:4%;bottom:10%;--d:.85s;rotate:-4deg" data-p="1.1"><img src="img/move-1.webp" alt="" width="534" height="371"></figure>
+  <figure class="solta so-pc" style="--w:clamp(90px,8vw,130px);left:19%;top:8%;--d:1s;rotate:-3deg" data-p="2.8"><img src="img/summer-7.webp" alt="" width="264" height="293"></figure>
+  <div class="sub"><span><b>10+ anos</b> · Branding · Campanhas · OOH · Editorial</span><a href="#projetos" style="text-decoration:none">Ver projetos <em>↓</em></a></div>
+</section>
+
+<div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
+
+<section class="secao" id="projetos">
+  <div class="cab">
+    <div><span class="rotulo">Seleção <em>de projetos</em></span><h2 class="titulo">Trabalho <em>selecionado</em></h2></div>
+    <p>Identidades, campanhas e publicações que ligam estratégia, conceito e execução visual. Arraste para girar e clique num projeto para ver tudo.</p>
+  </div>
+  <div class="palco" id="palco"><div class="anel" id="anel"></div></div>
+  <div class="legenda">
+    <button class="gira" id="gAnt" aria-label="Projeto anterior">‹</button>
+    <div aria-live="polite"><span class="num" id="cN"></span><b class="tt" id="cT"></b><span class="cc" id="cC"></span><button class="pausa" id="gPausa" aria-pressed="false">❚❚ Pausar</button></div>
+    <button class="gira" id="gProx" aria-label="Próximo projeto">›</button>
+  </div>
+</section>
+
+<section class="secao" id="sobre">
+  <div class="sobre">
+    <img class="retrato" data-rev src="img/gleici.webp" alt="Retrato de Gleici Buzini" width="645" height="968" loading="lazy">
+    <div class="bio" data-rev>
+      <h2>Gleici <em>Buzini</em></h2>
+      <p class="cargo">Graphic Designer | Art Direction | Branding</p>
+      <p class="cita">Branding, direção de arte e comunicação visual <b>para marcas que querem ser percebidas.</b></p>
+      <div class="txt">
+        <p>Designer Gráfica com mais de 10 anos de experiência em branding, direção de arte e comunicação visual.</p>
+        <p>Ao longo da minha trajetória, desenvolvi projetos para diferentes segmentos, criando identidades, campanhas e materiais que conectam estratégia, conceito e execução visual.</p>
+        <p>Minha experiência transita entre o desenvolvimento de marcas, campanhas publicitárias, comunicação OOH, materiais editoriais e projetos digitais, sempre buscando transformar objetivos de negócio em soluções visuais claras, relevantes e consistentes.</p>
+      </div>
+      <div class="numeros"><div><strong>10+</strong><span>anos de estrada</span></div><div><strong>4</strong><span>áreas de atuação</span></div><div><strong>8</strong><span>projetos nesta seleção</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pilares" id="areas">
+  <div class="templo" id="templo">
+    <div class="topo-t" aria-hidden="true"><div class="frontao">✦</div><div class="viga"><span>A sua <em>marca</em></span><small>sustentada por</small></div></div>
+    <div class="colunas" id="colunas"></div>
+    <div class="chao"></div>
+  </div>
+  <div class="frente">
+    <h2 class="titulo">Quatro pilares, <em>uma marca de pé.</em></h2>
+    <p>Cada projeto se apoia nestas quatro frentes. Juntas, sustentam uma marca que se percebe em todo o lado.</p>
+  </div>
+  <p class="dica" id="dica">Passe o rato sobre um pilar</p>
+</section>
+
+<section class="secao conversa" id="conversa">
+  <p class="frase" data-rev>Ideias com <em>propósito.</em><br>Marcas com <em>presença.</em></p>
+  <div class="grade">
+    <div data-rev>
+      <h3>Vamos <em>conversar</em></h3>
+      <ul class="contatos">
+        <li><a href="mailto:gleicibuzini@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>gleicibuzini@gmail.com</a></li>
+        <li><a href="https://wa.me/351963143971" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>+351 963 143 971</a></li>
+      </ul>
+    </div>
+    <div class="agenda-cta" data-rev>
+      <strong>Tem um projeto em mente?</strong>
+      <p>Escolha um horário na minha agenda para uma conversa de 45 minutos por videochamada. Sem compromisso.</p>
+      <a class="btn claro" href="agendar.html">Ver horários livres <span class="seta">↗</span></a>
+    </div>
+  </div>
+  <footer class="rodape"><a class="marca" href="#">Gleici <em>Buzini</em></a><span class="pill">Graphic Designer</span></footer>
+</section>
+</main>
+
+<div class="balao" id="balao" role="tooltip"></div>
+
+<dialog class="folha" id="folha" aria-labelledby="fTitulo">
+  <button class="fechar" id="fechar">Fechar ✕</button>
+  <aside class="lado">
+    <span class="rotulo" id="fCat"></span>
+    <h3 id="fTitulo"></h3>
+    <div id="fTexto"></div>
+    <div class="meta" id="fMeta"></div>
+    <div class="nav"><button id="fAnt">← Anterior</button><button id="fProx">Próximo →</button></div>
+  </aside>
+  <div class="mural" id="mural"></div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const CAT = { cam: ['Campanhas', 'Direção de Arte'], bra: ['Branding', 'Identidade Visual'], com: ['Comunicação', 'Social Media'], edi: ['Editorial', 'Publicações'] };
+// imagens recortadas do portfólio em PDF: nome-n.webp, com largura x altura para não pular ao carregar
+const P = [
+ { id: 'summer', t: 'Summer Season', cat: 'cam', capa: 2, f: 'Ai Ps Id', fotos: '534x444 534x272 534x402 534x264 264x534 294x382 264x293 471x552 471x383 624x264',
+   txt: ['A Summer Season é uma campanha da DREAMMEDIA que reúne cinco redes temáticas de OOH, inspiradas nas experiências do verão português.',
+         'Fui responsável pela criação da identidade visual da campanha e das cinco redes, desenvolvendo todos os desdobramentos: brochuras, anúncios para revistas especializadas, revista temática, materiais promocionais e identidade da ação de apresentação às agências, que levou o conceito às ruas através de uma experiência de marca.'] },
+ { id: 'next', t: 'NEXT LEVEL', cat: 'bra', capa: 11, f: 'Ai Ps', fotos: '534x371 532x293 534x265 204x323 262x323 532x283 534x323 684x552 684x414 322x382 471x383',
+   txt: ['O NEXT LEVEL assinalou a apresentação da DREAMMEDIA na Madeira, marcando uma nova etapa na publicidade exterior da região.',
+         'Inspirada nos tons do pôr do sol madeirense, desenvolvi a identidade visual do evento e todos os seus desdobramentos, da cenografia e apresentações em palco aos materiais promocionais, redes sociais, anúncios, convites, credenciais e brochura de apresentação da concessão de mobiliário urbano do Funchal.'] },
+ { id: 'icons', t: 'ICONS', cat: 'bra', capa: 6, f: 'Ai Ps', fotos: '233x413 235x413 532x312 534x264 204x324 262x324 532x264',
+   txt: ['O ICONS foi um evento da DREAMMEDIA dedicado à inovação na comunicação exterior, marcado pela inauguração do Golden Mile, um suporte digital premium.',
+         'Partindo do posicionamento de luxo deste produto, desenvolvi uma identidade visual elegante e coerente com o conceito do evento, aplicada ao convite, credenciais, cenografia, materiais editoriais e comunicação digital.',
+         'Criei também o layout da ativação interativa que permitiu aos participantes ligar simbolicamente o Golden Mile através de um QR Code.'] },
+ { id: 'move', t: 'Rede MOVE', cat: 'bra', capa: 1, f: 'Ai Ps IA', fotos: '534x371 532x264 534x265 204x324 262x324 534x264 532x312',
+   txt: ['A Rede MOVE assinalou o lançamento da maior rede de publicidade em autocarros de Portugal, resultante da concessão da DREAMMEDIA com a Carris Metropolitana.',
+         'Desenvolvi o logótipo e a identidade visual, explorando o movimento e a dinâmica dos autocarros numa paisagem urbana, com as cores da marca.',
+         'O projeto incluiu as aplicações do evento, materiais para revistas especializadas e uma caixa temática com um mini autocarro personalizado com a primeira campanha de cada anunciante.'] },
+ { id: 'aguas', t: 'Águas de Gaia', cat: 'com', capa: 3, f: 'Ai Ps', fotos: '324x413 325x414 323x413 324x281 323x281',
+   txt: ['Para as redes sociais da Águas de Gaia, desenvolvi uma proposta de identidade visual que traduzisse a fluidez, o movimento e a transparência da água, mantendo a paleta cromática original da marca.',
+         'Sem alterar o logótipo, introduzi uma tipografia mais orgânica e linhas fluidas inspiradas no percurso dos rios, criando uma linguagem visual que interage com as imagens e reforça a ligação entre a comunicação digital e a essência da marca. A proposta não chegou a ser implementada.'] },
+ { id: 'geras', t: 'Geras Serviços Domiciliares', cat: 'com', capa: 2, f: 'Ps IA', fotos: '324x412 325x414 323x413 323x312 325x312',
+   txt: ['Para a GERAS Serviços Domiciliares, desenvolvi um sistema de identidade visual para as redes sociais, mantendo o logótipo original.',
+         'Defini a paleta cromática, a tipografia e a direção de imagem, criando uma linguagem visual coerente com os valores da marca.',
+         'Com recurso à IA generativa, produzi imagens que integram as cores da identidade e transmitem calma, proximidade e carinho, reforçando a comunicação humanizada dos serviços de apoio domiciliário.'] },
+ { id: 'cemed', t: 'III CEMED', cat: 'com', capa: 1, f: 'Ai Ps', fotos: '324x413 325x414 323x413 323x252 324x252',
+   txt: ['Para o III CEMED, desenvolvi a comunicação visual para as redes sociais, traduzindo a identidade do congresso numa linguagem digital coesa e reconhecível.',
+         'O trabalho incluiu a criação de peças para divulgar o evento, comunicar a programação e destacar palestras e atividades, mantendo a consistência gráfica da marca e garantindo clareza na apresentação das informações ao público.'] },
+ { id: 'dm20', t: 'DREAMMEDIA | 20 Anos', cat: 'edi', capa: 2, f: 'Ps Id', fotos: '594x492 594x475 471x293 471x372',
+   txt: ['Para celebrar os 20 anos da DREAMMEDIA, desenvolvi uma revista comemorativa que reúne a história da empresa, a visão do CEO, o portefólio de produtos e entrevistas com profissionais de referência e colaboradores.',
+         'Inspirado no posicionamento premium da marca, criei um projeto editorial clean e sofisticado, com contraste tipográfico entre títulos em itálico e texto em Montserrat, aliado a uma grelha consistente e uma paginação cuidada ao longo de toda a publicação.'] },
+];
+const AREAS = [
+ ['bra', ['Identidade Visual para Eventos', 'Sistemas Visuais', 'Desdobramentos da Identidade', 'Aplicações de Marca'],
+  'Identidades que nascem da estratégia e se desdobram com consistência: do logótipo ao evento, cada ponto de contacto fala a mesma língua.'],
+ ['cam', ['Campanhas Publicitárias', 'Key Visual', 'Comunicação Integrada', 'OOH e Ativações'],
+  'Conceitos e key visuals que levam a marca para a rua, do OOH à ativação, com a comunicação integrada do início ao fim.'],
+ ['com', ['Social Media', 'Materiais Institucionais', 'Marketing', 'Apresentações'],
+  'Linguagem visual para redes sociais e materiais institucionais que mantém a marca reconhecível todos os dias.'],
+ ['edi', ['Design Editorial', 'Revistas e Publicações', 'Catálogos e Brochuras', 'Paginação e Tipografia'],
+  'Revistas, catálogos e brochuras com grelha consistente, contraste tipográfico e paginação cuidada página a página.'],
+];
+const catHTML = c => `${CAT[c][0]} <em>&amp; ${CAT[c][1]}</em>`;
+const img = (p, n) => `img/${p.id}-${n}.webp`;
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// faixa corrida (duplicada para o loop sem emenda)
+const palavras = ['Branding', 'Direção de Arte', 'Key Visual', 'OOH', 'Editorial', 'Social Media', 'Identidade Visual', 'Campanhas'];
+$('faixa').innerHTML = (palavras.map((w, i) => `<span>${i % 2 ? `<em>${w}</em>` : w}</span><i>✦</i>`).join('')).repeat(2);
+
+let mx = innerWidth / 2, my = innerHeight / 2;
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+
+// carrossel 3D: cartão i fica no ângulo i*PASSO; o anel gira para ângulos menores = da direita para a esquerda
+const anel = $('anel'), palco = $('palco'), N = P.length, PASSO = 360 / N;
+anel.innerHTML = P.map((p, i) => `<button class="card3d" data-i="${i}" aria-label="Abrir projeto ${p.t}"><span class="cara"><img src="${img(p, p.capa)}" alt="" draggable="false"><span><b>${p.t}</b><small>${CAT[p.cat][0]} &amp; ${CAT[p.cat][1]}</small></span></span><span class="verso"></span></button>`).join('');
+const cards = [...anel.children];
+let ang = 0, alvo = null, pausaAte = 0, pausado = false, vel = 0, arrasto = null, moveu = 0, frente = -1, rx = 0, rz = 0, sobe = 0, t0 = performance.now();
+// plataforma giratória: cartão no ângulo θ fica em x = rx·sen θ, z = rz·(cos θ − 1) e sobe para o fundo (elipse vista de cima);
+// fica perpendicular à normal da elipse, então vira de lado na margem e mostra o verso atrás, só pela rotação
+const PERSP = 1300, VEL = PASSO / 4200; // um cartão a cada ~4 s
+const pose = (g, Rx = rx, Rz = rz) => { const a = g * Math.PI / 180, sn = Math.sin(a), co = Math.cos(a);
+  return { x: Rx * sn, y: -sobe * (1 - co) / 2, z: Rz * (co - 1), rot: Math.atan2(sn * Rz, co * Rx) * 180 / Math.PI, co }; };
+const medir = () => {
+  const cw = anel.offsetWidth, lim = palco.clientWidth / 2 * .85 - cw * .06; rz = cw * 1.8; sobe = cw * .75; // anel 15% menor que a largura e centralizado: sobra igual dos dois lados
+  // maior rx em que a quina mais externa do cartão, no giro todo, ainda cabe na margem
+  const borda = R => { let m = 0; for (let g = 0; g <= 180; g += 3) { const p = pose(g, R), r = p.rot * Math.PI / 180;
+    for (const k of [-1, 1]) { const wx = p.x + k * cw / 2 * Math.cos(r), wz = p.z - k * cw / 2 * Math.sin(r); m = Math.max(m, wx * PERSP / (PERSP - wz)); } } return m; };
+  let lo = cw, hi = cw * 8; for (let k = 0; k < 24; k++) { const md = (lo + hi) / 2; if (borda(md) > lim) hi = md; else lo = md; }
+  rx = Math.max(lo, cw * 1.3); // celular: os de lado passam da tela e a máscara apaga
+};
+medir(); addEventListener('resize', medir);
+// passar o mouse não para o giro; setas param 5 s, projeto aberto para, botão pausa; volta acelerando devagar
+function girar(d) { alvo = (Math.round(ang / PASSO) - d) * PASSO; pausaAte = performance.now() + 5000; }
+$('gAnt').onclick = () => girar(-1);
+$('gProx').onclick = () => girar(1);
+$('gPausa').onclick = e => { pausado = !pausado; e.currentTarget.textContent = pausado ? '▶ Girar' : '❚❚ Pausar'; e.currentTarget.setAttribute('aria-pressed', pausado); };
+// arrastar e soltar: o anel sai com o embalo da mão e vai desacelerando até o giro normal, sem parar
+let tArr = 0, vArr = 0;
+palco.addEventListener('pointerdown', e => { arrasto = e.clientX; tArr = performance.now(); vArr = 0; moveu = 0; alvo = null; });
+addEventListener('pointermove', e => { if (arrasto === null) return; const dx = e.clientX - arrasto, agora = performance.now(), d = dx * 57.3 / rx;
+  arrasto = e.clientX; moveu += Math.abs(dx); ang += d; vArr = vArr * .6 - d / Math.max(8, agora - tArr) * .4; tArr = agora; });
+addEventListener('pointerup', () => { if (arrasto === null) return; arrasto = null;
+  if (moveu > 6) vel = performance.now() - tArr > 120 ? 0 : Math.max(-.5, Math.min(.5, vArr)); });
+const angDe = i => (((i * PASSO + ang) % 360) + 540) % 360 - 180;
+// no 3D o navegador às vezes entrega o clique ao palco: escolhe pela posição o cartão de frente mais próximo da tela
+palco.addEventListener('click', e => {
+  if (moveu > 6) return;
+  let melhor = null, z = 0;
+  cards.forEach((c, i) => { const co = Math.cos(angDe(i) * Math.PI / 180), r = c.getBoundingClientRect();
+    if (co > z && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { z = co; melhor = i; } });
+  if (melhor !== null) abrir(melhor);
+});
+anel.addEventListener('keydown', e => { const b = e.target.closest('.card3d'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrir(+b.dataset.i); } });
+function desenharAnel(dt) {
+  const livre = arrasto === null && alvo === null && !pausado && !reduz && !$('folha').open && performance.now() > pausaAte;
+  vel += ((livre ? VEL : 0) - vel) * Math.min(1, dt / (livre ? 900 : 300)); // acelera devagar, freia mais rápido
+  if (!livre && Math.abs(vel) < VEL * .03) vel = 0;
+  if (arrasto === null) {
+    if (alvo !== null) { ang += (alvo - ang) * .1; if (Math.abs(alvo - ang) < .05) { ang = alvo; alvo = null; } }
+    else ang -= dt * vel;
+  }
+  cards.forEach((c, i) => {
+    const p = pose(angDe(i));
+    c.style.transform = `translate3d(${p.x}px,${p.y}px,${p.z}px) rotateY(${p.rot}deg)`;
+    c.style.setProperty('--longe', ((1 - p.co) * .16).toFixed(3));
+  });
+  const f = ((Math.round(-ang / PASSO) % N) + N) % N;
+  if (f !== frente) { frente = f; const p = P[f]; $('cN').textContent = `${String(f + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`; $('cT').textContent = p.t; $('cC').innerHTML = catHTML(p.cat); }
+}
+
+// templo: pilares com balão flutuante
+$('colunas').innerHTML = AREAS.map(([c], i) => `<button class="pilar" data-i="${i}" style="--i:${i}" aria-label="${CAT[c][0]} e ${CAT[c][1]}"><i class="cap"></i><i class="fuste"><em>${CAT[c][0]}</em></i><i class="bas"></i></button>`).join('');
+const balao = $('balao'); let bx = 0, by = 0, pilarAtivo = null;
+if (matchMedia('(hover:none)').matches) $('dica').textContent = 'Toque num pilar';
+function mostrar(pl, x, y) {
+  const [c, it, d] = AREAS[pl.dataset.i];
+  if (pilarAtivo !== pl) {
+    balao.innerHTML = `<h4>${CAT[c][0]} <em>&amp; ${CAT[c][1]}</em></h4><p>${d}</p><div>${it.map(s => `<span>${s}</span>`).join('')}</div>`;
+    pilarAtivo?.classList.remove('on'); pl.classList.add('on');
+    if (!balao.classList.contains('on')) { bx = x; by = y; }
+  }
+  pilarAtivo = pl; mx = x; my = y; balao.classList.add('on');
+}
+function esconder() { balao.classList.remove('on'); pilarAtivo?.classList.remove('on'); pilarAtivo = null; }
+$('colunas').addEventListener('pointermove', e => { const pl = e.target.closest('.pilar'); if (pl && e.pointerType === 'mouse') mostrar(pl, e.clientX, e.clientY); });
+$('colunas').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') esconder(); });
+$('colunas').addEventListener('click', e => { const pl = e.target.closest('.pilar'); if (!pl) return; if (pilarAtivo === pl && e.pointerType !== 'mouse') return esconder(); const r = pl.getBoundingClientRect(); mostrar(pl, e.clientX || r.right, e.clientY || r.top + r.height / 2); });
+$('colunas').addEventListener('focusin', e => { const r = e.target.getBoundingClientRect(); mostrar(e.target, r.right, r.top + r.height / 3); });
+$('colunas').addEventListener('focusout', esconder);
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.pilar')) esconder(); });
+addEventListener('scroll', () => { if (pilarAtivo && matchMedia('(hover:none)').matches) esconder(); }, { passive: true });
+function desenharBalao() {
+  if (!pilarAtivo) return;
+  const w = balao.offsetWidth, h = balao.offsetHeight;
+  let tx = mx + 28, ty = my - h / 2;
+  if (tx + w > innerWidth - 16) tx = mx - w - 28; // vira para a esquerda perto da borda
+  if (tx < 16) { tx = (innerWidth - w) / 2; ty = innerHeight - h - 16; } // tela estreita: fica embaixo, sem tapar os pilares
+  ty = Math.min(Math.max(16, ty), innerHeight - h - 16);
+  bx += (tx - bx) * .16; by += (ty - by) * .16;
+  balao.style.transform = `translate(${bx}px,${by}px)`;
+}
+
+// peças da abertura: parallax com cursor e scroll
+const soltas = [...document.querySelectorAll('.solta')];
+(function quadro(t) {
+  const dt = Math.min(t - t0, 60) || 16; t0 = t;
+  if (!reduz && scrollY < innerHeight) {
+    const cx = (mx / innerWidth - .5) * 30, cy = (my / innerHeight - .5) * 30, s = scrollY;
+    for (const el of soltas) { const k = +el.dataset.p; el.style.transform = `translate(${cx * k}px,${cy * k - s * k * .35}px)`; }
+  }
+  desenharAnel(dt); desenharBalao();
+  requestAnimationFrame(quadro);
+})(performance.now());
+addEventListener('scroll', () => $('topo').classList.toggle('solido', scrollY > 40), { passive: true });
+
+// revelar ao rolar
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('[data-rev]').forEach(el => io.observe(el));
+io.observe($('templo'));
+
+// folha do projeto
+const folha = $('folha'); let atual = 0;
+function abrir(i) {
+  atual = (i + P.length) % P.length; const p = P[atual];
+  $('fCat').innerHTML = catHTML(p.cat); $('fTitulo').textContent = p.t;
+  $('fTexto').innerHTML = p.txt.map(t => `<p>${t}</p>`).join('');
+  $('fMeta').innerHTML = p.f.split(' ').map(x => `<span class="chip">${x === 'IA' ? '✦ IA' : x}</span>`).join('') + `<span style="margin-left:auto;font:22px var(--serif)">Gleici <em>Buzini</em></span>`;
+  $('mural').innerHTML = '<div>' + p.fotos.split(' ').map((d, n) => { const [w, h] = d.split('x'); return `<img src="${img(p, n + 1)}" width="${w}" height="${h}" alt="${p.t}, peça ${n + 1}" loading="lazy">`; }).join('') + '</div>';
+  $('mural').scrollTop = 0; folha.scrollTop = 0;
+  if (!folha.open) folha.showModal();
+  const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); vio.unobserve(e.target); } }), { root: innerWidth > 860 ? $('mural') : folha });
+  $('mural').querySelectorAll('img').forEach((el, n) => { el.style.transitionDelay = `${(n % 3) * 80}ms`; vio.observe(el); });
+  document.body.style.overflow = 'hidden';
+}
+folha.addEventListener('close', () => document.body.style.overflow = '');
+$('fechar').onclick = () => folha.close();
+$('fAnt').onclick = () => abrir(atual - 1);
+$('fProx').onclick = () => abrir(atual + 1);
+folha.addEventListener('keydown', e => { if (e.key === 'ArrowRight') abrir(atual + 1); if (e.key === 'ArrowLeft') abrir(atual - 1); });
+</script>
+</body>
+</html>

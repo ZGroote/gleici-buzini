@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcar conversa · Gleici Buzini</title>
+<meta name="description" content="Escolha um horário para conversar com a Gleici Buzini sobre o seu projeto de branding, campanha ou editorial.">
+<meta name="theme-color" content="#26383D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{--tinta:#26383D;--tinta2:#1D2C30;--creme:#F3EAD9;--papel:#E7E6E1;--texto:#56646A;--linha:rgba(38,56,61,.16);--ouro:#C9A86A;
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--papel);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;display:grid;grid-template-columns:minmax(320px,40%) 1fr}
+em{font-family:var(--serif);font-style:italic;font-weight:400}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+
+/* lado escuro: quem, quanto tempo, como */
+.lado{position:sticky;top:0;height:100vh;background:var(--tinta2) url(img/fundo-escuro.webp) center/cover;color:var(--creme);padding:clamp(28px,4.5vw,70px);display:flex;flex-direction:column;overflow:hidden}
+.voltar{font-size:14px;text-decoration:none;opacity:.7}.voltar:hover{opacity:1}
+.lado h1{font:600 clamp(44px,5vw,82px)/1 var(--sans);letter-spacing:-.035em;margin:auto 0 28px}
+.lado h1 em{display:block;letter-spacing:-.01em}
+.quem{display:flex;gap:16px;align-items:center;margin-bottom:28px}
+.quem img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 25%;filter:grayscale(1)}
+.quem b{display:block;font:400 24px/1.1 var(--serif)}.quem span{font-size:14px;opacity:.7}
+.info{list-style:none;padding:24px 0 0;border-top:1px solid rgba(243,234,217,.22);display:grid;gap:10px;font-size:15px}
+.info li{position:relative;padding-left:30px;opacity:.88}.info li i{position:absolute;left:0;font-style:normal;opacity:.55}
+.lado .pe{margin-top:34px;font-size:13px;opacity:.6}
+.lado .pe a{text-decoration:underline}
+
+/* lado claro: os três passos */
+.passos{padding:clamp(28px,5vw,80px) clamp(20px,5vw,80px);max-width:900px;width:100%}
+.passo{padding:30px 0;border-bottom:1px solid var(--linha);transition:opacity .4s}
+.passo.off{opacity:.35;pointer-events:none}
+.passo h2{display:flex;align-items:baseline;gap:14px;font:400 clamp(30px,3vw,42px)/1 var(--serif);margin-bottom:22px}
+.passo h2 small{font:600 12px/1 var(--sans);letter-spacing:.08em;border:1px solid var(--linha);border-radius:99px;padding:.6em .8em}
+.passo h2 .esc{margin-left:auto;font:14px var(--sans);color:var(--texto)}
+.mes{font-size:13px;color:var(--texto);margin-bottom:10px}.mes::first-letter{text-transform:uppercase}
+.dias{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.dia{all:unset;cursor:pointer;scroll-snap-align:start;flex:0 0 auto;width:82px;padding:14px 0 12px;border-radius:18px;border:1px solid var(--linha);text-align:center;transition:background .25s,color .25s,transform .25s}
+.dia span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.65}
+.dia b{display:block;font:400 38px/1.05 var(--serif)}
+.dia small{font-size:11px;opacity:.6}
+.dia:hover{transform:translateY(-3px);border-color:var(--tinta)}
+.dia[aria-pressed=true]{background:var(--tinta);color:var(--creme);border-color:var(--tinta)}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.hora{all:unset;cursor:pointer;text-align:center;padding:14px 8px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid var(--linha);font-weight:500;font-variant-numeric:tabular-nums;animation:entra .4s both;transition:background .2s,color .2s}
+.hora small{display:block;font-weight:400;font-size:11px;opacity:.6}
+.hora:hover{border-color:var(--tinta)}
+.hora[aria-pressed=true]{background:var(--tinta);color:var(--creme)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.vazio{color:var(--texto)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-size:13px;color:var(--texto)}
+label.cheia{grid-column:1/-1}
+input,textarea{font:16px var(--sans);color:var(--tinta);background:rgba(255,255,255,.6);border:1px solid var(--linha);border-radius:12px;padding:13px 14px;width:100%}
+input:focus,textarea:focus{outline:0;border-color:var(--tinta);background:#fff}
+textarea{min-height:110px;resize:vertical}
+.robo{position:absolute;left:-9999px}
+.enviar{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+.btn{all:unset;cursor:pointer;display:inline-flex;gap:.6em;align-items:center;padding:1em 1.8em;border-radius:99px;background:var(--tinta);color:var(--creme);font-weight:500;transition:transform .3s,opacity .3s}
+.btn:hover{transform:translateY(-2px)}.btn[disabled]{opacity:.5;pointer-events:none}
+.erro{color:#A33A2A;font-size:14px}
+.resumo{font-size:14px;color:var(--texto)}
+
+/* confirmação */
+.pronto{display:none;padding-top:10vh}
+.pronto.on{display:block;animation:entra .6s both}
+.pronto .selo{width:84px;height:84px;border-radius:50%;background:var(--tinta);color:var(--creme);display:grid;place-items:center;font-size:34px;margin-bottom:30px}
+.pronto h2{font:400 clamp(44px,5vw,72px)/1 var(--serif);margin-bottom:18px}
+.pronto p{color:var(--texto);max-width:520px;margin-bottom:12px}
+.pronto .quando{font:400 28px/1.2 var(--serif);font-style:italic;color:var(--tinta);text-transform:capitalize}
+
+@media(max-width:860px){body{display:block}.lado{position:relative;height:auto;min-height:0}.lado h1{margin-top:60px}form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<aside class="lado">
+  <a class="voltar" href="./">← Gleici <em>Buzini</em></a>
+  <h1>Vamos <em>conversar.</em></h1>
+  <div class="quem"><img src="img/gleici.webp" alt=""><div><b>Gleici Buzini</b><span>Graphic Designer · Art Direction · Branding</span></div></div>
+  <ul class="info">
+    <li><i>◷</i>45 minutos</li>
+    <li><i>▶</i>Videochamada (o link chega no seu e-mail)</li>
+    <li><i>◎</i>Horários no fuso de Lisboa<span id="fusoInfo"></span></li>
+    <li><i>✦</i>Branding, campanhas, social media ou editorial</li>
+  </ul>
+  <p class="pe">Prefere escrever? <a href="mailto:gleicibuzini@gmail.com">gleicibuzini@gmail.com</a> · <a href="https://wa.me/351963143971" target="_blank" rel="noopener">WhatsApp</a></p>
+</aside>
+
+<main class="passos">
+  <div id="fluxo">
+    <section class="passo" id="p1">
+      <h2><small>01</small>Escolha <em>o dia</em><span class="esc" id="carregando">a carregar horários…</span></h2>
+      <div class="mes" id="mes"></div>
+      <div class="dias" id="dias" role="group" aria-label="Dias com horário livre"></div>
+    </section>
+    <section class="passo off" id="p2">
+      <h2><small>02</small>Escolha <em>a hora</em></h2>
+      <div class="horas" id="horas" role="group" aria-label="Horários livres"><p class="vazio">Escolha um dia primeiro.</p></div>
+    </section>
+    <section class="passo off" id="p3">
+      <h2><small>03</small>Fale <em>de si</em></h2>
+      <form id="form" novalidate>
+        <label>Nome<input name="nome" autocomplete="name" required maxlength="120"></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+        <label><span>WhatsApp <small>(opcional)</small></span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label><span>Marca ou empresa <small>(opcional)</small></span><input name="marca" autocomplete="organization" maxlength="120"></label>
+        <label class="cheia">Sobre o projeto<textarea name="mensagem" maxlength="1000" placeholder="O que precisa: identidade, campanha, evento, redes, revista…"></textarea></label>
+        <input class="robo" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="enviar"><button class="btn" id="btn" type="submit">Confirmar conversa ↗</button><span class="resumo" id="resumo"></span></div>
+        <p class="erro" id="erro" role="alert"></p>
+      </form>
+    </section>
+  </div>
+  <section class="pronto" id="pronto" aria-live="polite">
+    <div class="selo">✦</div>
+    <h2>Até <em>já.</em></h2>
+    <p class="quando" id="quando"></p>
+    <p id="prontoTxt"></p>
+    <p><a href="./">← Voltar ao portfólio</a></p>
+  </section>
+</main>
+
+<script>
+// Endereço da função "agendar" no Supabase (backend/). Vazio = modo provisório: horários fixos de dias úteis
+// e a confirmação abre o WhatsApp da Gleici com o pedido já escrito.
+const API = '';
+const WHATS = '351963143971', TZ = 'Europe/Lisbon', LOCAL = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const $ = id => document.getElementById(id);
+const fmt = (iso, o, tz = TZ) => new Date(iso).toLocaleString('pt-PT', { timeZone: tz, ...o });
+const hora = (iso, tz) => fmt(iso, { hour: '2-digit', minute: '2-digit' }, tz);
+const ymd = iso => new Date(iso).toLocaleDateString('en-CA', { timeZone: TZ });
+const outroFuso = hora('2026-01-15T12:00:00Z', LOCAL) !== hora('2026-01-15T12:00:00Z') || hora('2026-07-15T12:00:00Z', LOCAL) !== hora('2026-07-15T12:00:00Z');
+if (outroFuso) $('fusoInfo').textContent = ' (entre parênteses, a sua hora)';
+
+// modo provisório: seg a sex, 10h–12h15 e 14h30–17h30 em Lisboa, de 45 em 45 min, a partir de amanhã, por 3 semanas
+function lisboa(y, m, d, h, mi) { // instante em que Lisboa marca y-m-d h:mi
+  const g = Date.UTC(y, m, d, h, mi), [lh, lm] = hora(new Date(g).toISOString()).split(':').map(Number);
+  return new Date(g - ((lh * 60 + lm) - (h * 60 + mi) + 1440) % 1440 * 6e4); // Lisboa = UTC ou UTC+1
+}
+function provisorios() {
+  const out = [], hoje = new Date(Date.now() + 864e5);
+  for (let i = 0; i < 21; i++) {
+    const d = new Date(hoje.getTime() + i * 864e5), [y, m, dd] = ymd(d.toISOString()).split('-').map(Number);
+    const sem = new Date(Date.UTC(y, m - 1, dd)).getUTCDay(); if (sem === 0 || sem === 6) continue;
+    for (const [h, mi] of [[10, 0], [10, 45], [11, 30], [14, 30], [15, 15], [16, 0], [16, 45]]) {
+      const s = lisboa(y, m - 1, dd, h, mi); if (s > Date.now() + 864e5) out.push({ inicio: s.toISOString(), fim: new Date(+s + 45 * 6e4).toISOString() });
+    }
+  }
+  return out;
+}
+async function chamar(corpo) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erro || 'Não consegui falar com a agenda agora.'); return j;
+}
+
+let porDia = {}, dia = null, escolhido = null;
+async function iniciar() {
+  let hs = [];
+  try { hs = API ? (await chamar({ acao: 'horarios' })).horarios || [] : provisorios(); } catch { hs = []; }
+  $('carregando').textContent = hs.length ? `${hs.length} horários livres` : '';
+  if (!hs.length) { $('dias').innerHTML = '<p class="vazio">A agenda está fechada por agora. Escreva pelo <a href="https://wa.me/' + WHATS + '">WhatsApp</a> ou por <a href="mailto:gleicibuzini@gmail.com">e-mail</a> que encontramos um momento.</p>'; return; }
+  porDia = {}; for (const h of hs) (porDia[ymd(h.inicio)] ||= []).push(h);
+  $('dias').innerHTML = Object.entries(porDia).map(([k, l]) => `<button type="button" class="dia" data-d="${k}" aria-pressed="false" aria-label="${fmt(l[0].inicio, { weekday: 'long', day: 'numeric', month: 'long' })}, ${l.length} horários">
+    <span>${fmt(l[0].inicio, { weekday: 'short' }).replace('.', '')}</span><b>${fmt(l[0].inicio, { day: 'numeric' })}</b><small>${fmt(l[0].inicio, { month: 'short' }).replace('.', '')}</small></button>`).join('');
+  mesVisivel();
+}
+function mesVisivel() { // mostra o mês do primeiro dia visível na faixa
+  const el = [...$('dias').children].find(b => b.offsetLeft + b.offsetWidth > $('dias').scrollLeft);
+  if (el) $('mes').textContent = fmt(porDia[el.dataset.d][0].inicio, { month: 'long', year: 'numeric' });
+}
+$('dias').addEventListener('scroll', mesVisivel, { passive: true });
+$('dias').onclick = e => {
+  const b = e.target.closest('.dia'); if (!b) return;
+  dia = b.dataset.d; escolhido = null;
+  for (const x of $('dias').children) x.setAttribute('aria-pressed', x === b);
+  $('horas').innerHTML = porDia[dia].map((h, i) => `<button type="button" class="hora" data-i="${i}" aria-pressed="false" style="animation-delay:${i * 35}ms">${hora(h.inicio)}${outroFuso ? `<small>(${hora(h.inicio, LOCAL)} aí)</small>` : ''}</button>`).join('');
+  $('p2').classList.remove('off'); $('p3').classList.add('off');
+  $('p2').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+};
+$('horas').onclick = e => {
+  const b = e.target.closest('.hora'); if (!b) return;
+  escolhido = porDia[dia][+b.dataset.i];
+  for (const x of $('horas').children) x.setAttribute('aria-pressed', x === b);
+  $('resumo').textContent = fmt(escolhido.inicio, { weekday: 'long', day: 'numeric', month: 'long' }) + ', às ' + hora(escolhido.inicio);
+  $('p3').classList.remove('off'); $('p3').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  $('form').nome.focus({ preventScroll: true });
+};
+
+$('form').onsubmit = async e => {
+  e.preventDefault(); $('erro').textContent = '';
+  const d = Object.fromEntries(new FormData(e.target)); for (const k in d) d[k] = d[k].trim();
+  if (!escolhido) return $('erro').textContent = 'Escolha um dia e uma hora.';
+  if (d.nome.length < 2) return $('erro').textContent = 'Escreva o seu nome.';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return $('erro').textContent = 'Confira o e-mail: é por ele que chega o convite.';
+  const quando = fmt(escolhido.inicio, { weekday: 'long', day: 'numeric', month: 'long' }) + ', às ' + hora(escolhido.inicio) + ' (Lisboa)';
+  $('btn').disabled = true;
+  try {
+    if (API) {
+      await chamar({ acao: 'reservar', inicio: escolhido.inicio, ...d });
+      $('prontoTxt').textContent = `O convite com o link da videochamada foi para ${d.email}. Se precisar mudar, é só responder a esse convite.`;
+    } else {
+      const msg = `Olá Gleici! Gostava de marcar uma conversa.\n\nQuando: ${quando}\nNome: ${d.nome}\nE-mail: ${d.email}` + (d.whatsapp ? `\nWhatsApp: ${d.whatsapp}` : '') + (d.marca ? `\nMarca: ${d.marca}` : '') + (d.mensagem ? `\n\n${d.mensagem}` : '');
+      open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      $('prontoTxt').textContent = 'Abrimos o WhatsApp com o seu pedido já escrito: é só enviar. A Gleici confirma o horário por lá.';
+    }
+    $('quando').textContent = quando; $('fluxo').hidden = true; $('pronto').classList.add('on'); scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    $('erro').textContent = err.message;
+    if (/indispon|preenchido/i.test(err.message)) iniciar();
+  } finally { $('btn').disabled = false; }
+};
+iniciar();
+</script>
+</body>
+</html>
