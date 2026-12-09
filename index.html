@@ -189,6 +189,12 @@ dialog.folha[open]{display:grid;grid-template-columns:minmax(320px,35%) 1fr;anim
 .pill{border:1px solid rgba(243,234,217,.3);border-radius:99px;padding:.6em 1.2em;font-size:13px;opacity:.6}
 
 @media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+.jg{display:inline-flex;flex:none;align-items:center;gap:.45rem;color:inherit;text-decoration:none;opacity:.75;transition:opacity .3s;font-size:.72rem;letter-spacing:.04em;white-space:nowrap}
+.jg:hover,.jg:focus-visible{opacity:1}
+.jg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:5}
+.jg .b{stroke:#5be7c4}
+.rodape{flex-wrap:wrap;row-gap:12px}
+.rodape .credito{flex-basis:100%}
 </style>
 </head>
 <body>
@@ -276,7 +282,7 @@ dialog.folha[open]{display:grid;grid-template-columns:minmax(320px,35%) 1fr;anim
       <a class="btn claro" href="agendar.html">Ver horários livres <span class="seta">↗</span></a>
     </div>
   </div>
-  <footer class="rodape"><a class="marca" href="#">Gleici <em>Buzini</em></a><span class="pill">Graphic Designer</span></footer>
+  <footer class="rodape"><a class="marca" href="#">Gleici <em>Buzini</em></a><span class="pill">Graphic Designer</span><div class="credito"><a class="jg" href="https://zgroote.github.io/" target="_blank" rel="noopener" title="Site desenvolvido por João Groote" aria-label="Site desenvolvido por João Groote"><span>developed by</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M39 15V9H9v30h30V25"/><path class="b" d="M41.5 25H25"/></svg></a></div></footer>
 </section>
 </main>
 
